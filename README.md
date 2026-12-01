@@ -1,23 +1,45 @@
 # Benchmark Half-Life
 
-How long does a benchmark stay useful? A survival analysis of benchmark saturation, paired with Benchmarks' First Exam.
+How long does a benchmark stay useful, and how much attention does it get? A survival analysis of benchmark saturation, with an attention comparison, paired with [Benchmarks' First Exam](https://github.com/ktwu01/benchmark-first-exam).
 
-**Benchmark half-life: updated design (Dec 1, 2026)**
+Benchmarks' First Exam says what a benchmark tests (its level). This paper says how long a benchmark lasts and who notices it (its dynamics).
 
-Pairing: the Levels paper (Benchmarks' First Exam) says what a benchmark tests, its structure. This paper says how long a benchmark stays useful, its dynamics. Target venue: SciEval, the 1st Workshop on the Science of Evaluation at ICLR 2027 (non-archival, 4-8 pages, submit by Feb 1, 2027), submitted alongside Benchmarks' First Exam. Both papers use Benchmark Radar v0.16.0, so under double-blind review each must stand alone and not reveal the authors.
+## Questions
 
-Question: how long until the best reported score on a benchmark closes half of the remaining gap to the ceiling, and does that time depend on the benchmark's level under Benchmarks' First Rubric 1.0 (L0-L12)?
+1. **Half-life.** How long until the best reported score on a benchmark closes half of the remaining gap to the ceiling? Does that time depend on the benchmark's level on Benchmarks' First Exam (BFE 1.0, L0-L12)?
+2. **Attention.** Do benchmarks at higher levels get more attention than benchmarks at L0-L2?
 
-Method: survival analysis, not curve fitting.
-- Event: the best reported score first closes half of the gap between the first reported score and the ceiling.
-- Benchmarks that never reach the event are right-censored at their last dated score. Most benchmarks will be censored; the method handles that, and it is a finding in itself.
-- Kaplan-Meier curves by level band, and a Cox proportional hazards model with level as a covariate. Controls: number of reported results (a proxy for popularity and attempts), domain, and the year the benchmark appeared.
-- Ceiling: a fitted ceiling, or the published human baseline where one exists. A benchmark with no definable ceiling is dropped and counted, never silently excluded.
-- Dates: many score dates in the catalog are model release dates, not test dates. State this as a limitation, and run a sensitivity check on any subset where real evaluation dates can be identified.
+## Data
 
-Gate before writing (run this first):
-- Count the benchmarks in Benchmark Radar v0.16.0 with at least 5 dated best scores spanning at least 6 months, each matched to a level by exact benchmark ID.
-- 50 or more qualifying benchmarks: full paper. 30 to 49: paper plus case studies. Under 30: stop, do not write it.
-- Run the quick level-versus-half-life analysis BEFORE both papers go to SciEval together. If level does not predict half-life, decide at that point whether the two papers still belong at the same venue, since the same reviewers may see both.
+Every number comes from [Benchmark Radar v0.16.0](https://github.com/ktwu01/benchmark-radar/releases/tag/v0.16.0) and the BFE 1.0 labels for that release. Records are joined only by exact identifiers (benchmark ID, repository, dataset ID), never by similar names.
 
-Data: dated model scores in the Benchmark Radar v0.16.0 catalog, matched to levels by exact ID.
+- **Half-life:** the dated model scores in the v0.16.0 catalog.
+- **Attention:** GitHub stars from `data/release_repos.yml` (1,133 repositories), and Hugging Face likes and downloads.
+
+## Method: half-life
+
+Survival analysis, not curve fitting.
+
+- **Event:** the best reported score first closes half of the gap between the first reported score and the ceiling.
+- **Censoring:** a benchmark that never reaches the event is right-censored at its last dated score. Most benchmarks will be censored. The method handles this, and the censored share is itself a result.
+- **Models:** Kaplan-Meier curves by level band, and a Cox proportional hazards model with level as a covariate. Controls: number of reported results (a proxy for popularity and attempts), domain, and the year the benchmark appeared.
+- **Ceiling:** the published human baseline where one exists, otherwise a fitted ceiling. A benchmark with no definable ceiling is dropped and counted, never silently excluded.
+- **Dates:** many catalog score dates are model release dates, not test dates. This is stated as a limitation, with a sensitivity check on the subset where real evaluation dates exist.
+
+## Method: attention
+
+- Compare attention by level band (L0-L2, L3-L5, L6-L8), not by single level. On the BFE 1.0 labels, 3,165 new benchmarks have a level; 136 of them have a GitHub repository URL and 992 are Hugging Face records.
+- v0.16.0 checked stars once, so attention is a level on one date, not a growth rate.
+- Earlier Benchmark Radar findings on star concentration, the paper-link effect and one-day repositories ([#1130](https://github.com/ktwu01/benchmark-radar/issues/1130) to [#1133](https://github.com/ktwu01/benchmark-radar/issues/1133)) are recomputed on v0.16.0 and cited as context.
+
+## Gate before writing
+
+Run these counts first.
+
+- **Half-life:** count the benchmarks with at least 5 dated best scores over at least 6 months, each matched to a level by exact benchmark ID. 50 or more: full paper. 30 to 49: paper plus case studies. Under 30: do not write the half-life part.
+- **Attention:** count levelled benchmarks with an attention signal in each level band.
+- If neither gate passes, stop.
+
+## Venue
+
+SciEval, the 1st Workshop on the Science of Evaluation at ICLR 2027: non-archival, 4-8 pages, submission deadline February 1, 2027 (tentative).
