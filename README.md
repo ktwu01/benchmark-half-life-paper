@@ -43,3 +43,17 @@ Run these counts first.
 ## Venue
 
 SciEval, the 1st Workshop on the Science of Evaluation at ICLR 2027: non-archival, 4-8 pages, submission deadline February 1, 2027 (tentative).
+
+## Saturation audit
+
+`scripts/saturation_audit.py` checks which near-ceiling best scores repeat under one test version and one protocol. A half-life series must hold those fixed. For 8 benchmarks (AIME, Arena-Hard, DeepSearchQA, HMMT, MATH-500, MathVision, SWE-bench Verified, tau2-bench), it compares the raw best score with the best score of a setup that repeats on at least two dates. The output is `evidence/saturation-audit.json`. The script moved here from Benchmark Radar, which no longer uses it.
+
+Regenerate or check it from a clean Benchmark Radar v0.16.0 checkout with its dependencies installed:
+
+```bash
+python scripts/saturation_audit.py /path/to/benchmark-radar-v0.16.0
+python scripts/saturation_audit.py /path/to/benchmark-radar-v0.16.0 --check
+python -m pytest -q tests
+```
+
+At v0.16.0, no raw best score repeats under its own setup. Four benchmarks have a repeated setup, and for three of those (AIME, Arena-Hard, SWE-bench Verified) the repeated setup is more than 5 points from the ceiling.
